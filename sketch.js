@@ -3,13 +3,15 @@
 let product = [];
 let catalogue;
 let shoppingCart;
+let userRestrictions = [];
+let user;
 
 
 const gui = new lil.GUI();
 
 // need to change from zonairas login initial values
 const params = {
-  budget: 5,
+  budget: 30,
   vegan: false,
   vegetarian: false,
   glutenFree: false,
@@ -21,11 +23,17 @@ const params = {
 async function setup() {
   createCanvas(820, 800);
 
-  // gui.add(params, "budget", 1, 50, 0.1).name("Set Price Range");
+  let priceFolder = gui.addFolder("Budget Slider")
+  priceFolder.add(params, "budget", 1, 50, 0.1).name("Set Price Range");
   
-  // let restFolder = gui.addFolder("Animation Controls");
-  // restFolder.add(params, "restrictions").name("Vegan")
+  let restFolder = gui.addFolder("Dietary Restictions");
+  restFolder.add(params, "vegan").name("Vegan")
+  restFolder.add(params, "vegetarian").name("Vegetarian")
+  restFolder.add(params, "glutenFree").name("Gluten-Free")
+  restFolder.add(params, "lactoseIntolerant").name("Lactose Intolerant")
+  restFolder.add(params, "peanutAllergy").name("Peanut Allergy")
 
+  
   let appleImage = await loadImage("images/apple.png");
   product.push(new Product("Apples", 2.99, [], appleImage));
 
@@ -88,12 +96,35 @@ async function setup() {
 
   catalogue = new Catalogue(product);
   shoppingCart = new ShoppingCart();
-  catalogue.filterProducts([], 50);
+  user = new User("Alex", []);
+}
+
+
+function updateRestrictions() {
+  userRestrictions = [];
+  
+  if (params.vegan) {
+    userRestrictions.push("vegan")
+  }
+  if (params.vegetarian) {
+    userRestrictions.push("vegetarian")
+  }
+  if (params.glutenFree) {
+    userRestrictions.push("gluten free")
+  }
+  if (params.lactoseIntolerant) {
+    userRestrictions.push("lactose intolerant")
+  }
+  if (params.peanutAllergy) {
+    userRestrictions.push("peanut allergy")
+  }
 }
 
 
 function draw() {
-  background(0);
-
+  background(158, 207, 147);
+  
+  updateRestrictions();
+  catalogue.filterProducts(userRestrictions, params.budget);
   catalogue.displayProducts();
 }

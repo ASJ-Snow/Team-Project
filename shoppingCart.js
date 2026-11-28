@@ -1,9 +1,60 @@
 class ShoppingCart {
   constructor() {
     this.items = [];
+    this.removeButtons = []; // A list of "remove from cart" buttons that are programmed to call this.removeProduct for the product its assigned to
+    
+    this.genReceipt = createButton('Generate Receipt');
+    this.genReceipt.position(170, 710);
+    this.genReceipt.hide();
+    this.showReceipt = false;
+    this.genReceipt.mousePressed(() => {this.showReceipt = true});
+
+    this.checkoutButton = createButton('Checkout');
+    this.checkoutButton.position(45, 710);
+    this.checkoutButton.hide();
+    this.checkoutButton.mousePressed(() => {this.printReceipt()});
   }
 
-  
+  display() {
+    // Create a rectangular box to the left side with a heading
+    this.checkoutButton.hide();
+    this.genReceipt.hide();
+    fill(247, 247, 220);
+    rect(20, 20, 307,730);
+    let leftAlign = 40;
+    push();
+    fill('black');
+    textAlign(LEFT,TOP);
+    textSize(30);
+    text('Shopping Cart', leftAlign, 30);
+    textSize(14);
+
+    // Handle the formatting of displaying items in the cart
+    if (this.items.length === 0) {
+      text('There are no items in your cart!', leftAlign, 70);
+    } else {
+      this.genReceipt.show();
+      let startPos = 70;
+      let index = 0;
+      for (let item of this.items) {
+        textAlign(LEFT,TOP);
+        text(`${item[0]} x ${item[2]}`, leftAlign, startPos);
+        textAlign(RIGHT,TOP);
+        text(`$${item[1]} | $${item[1] * item[2]}`, 280 - 20, startPos);
+        this.removeButtons[index].position(280, startPos-5);
+        startPos += 20;
+        index++;
+      }
+      textAlign(LEFT,TOP);
+      text('------------------------------------', leftAlign, startPos);
+      startPos += 20;
+      text('Total :', leftAlign, startPos);
+      textAlign(RIGHT,TOP);
+      text(`$${this.calculateTotal()}`, 280 - 20, startPos);
+    }
+    pop();
+  }
+
   addItem(product, quantity) {
     for (let item of this.items) {
       if (item[0] === product.name) {
@@ -12,5 +63,102 @@ class ShoppingCart {
       }
     }
     this.items.push([product.name, product.price, quantity]);
+
+    
+    let productIndex = this.items.indexOf(this.items[this.items.length -1]);
+    this.removeButtons.push(createButton('X')); // The index of the X button is the same index as the product in this.items that the button is assigned to.
+    this.removeButtons[this.removeButtons.length -1].mousePressed(() => this.removeItem(this.items[productIndex][0], this.removeButtons.length -1));
+  }
+        
+  removeItem(product, removeButtonIndex) {
+    let updatedItems = [];
+    let newButtons = [];
+
+    // Since the indexes of the products in the this.items list eventually change, we need to rebuild all the X buttons so they correspond with the correct product.
+    for (let button of this.removeButtons) {
+      button.remove();
+    }
+    this.removeButtons = [];
+
+    
+    
+    for (let item of this.items) {
+      if (item[0] !== product) {
+        updatedItems.push(item);
+        newButtons.push(createButton('X'));
+        newButtons[newButtons.length -1].mousePressed(() => this.removeItem(this.items[updatedItems.length -1][0], newButtons.length -1))
+      }
+    }
+    this.items = updatedItems;
+    this.removeButtons = newButtons;
+  }
+  
+  calculateTotal() {
+    let total = 0;
+
+    for (let item of this.items) {
+      let price = item[1];
+      let quantity = item[2];
+      total += price * quantity;
+    }
+
+    return total;
+  }
+
+  generateReceipt() {
+    this.checkoutButton.show()
+    r.clear()
+    r.background('white');
+
+    r.textSize(30);
+    r.textAlign(LEFT,CENTER);
+    r.text('Worry Free Pantry', 20, 20);
+    r.textSize(20);
+    let username = user.username;
+    r.text(username, 20, 60);
+
+
+    let leftAlign = 20;
+    push();
+    r.fill('black');
+    r.textAlign(LEFT,TOP);
+    r.textSize(16);
+    r.text('Products', leftAlign, 90);
+    r.textSize(14);
+
+    // Handle the formatting of displaying items in the receipt, same as cart
+    let startPos = 110;
+    let index = 0;
+    for (let item of this.items) {
+      r.textAlign(LEFT,TOP);
+      r.text(`${item[0]} x ${item[2]}`, leftAlign, startPos);
+      r.textAlign(RIGHT,TOP);
+      r.text(`$${item[1]} | $${item[1] * item[2]}`, 280 - 20, startPos);
+      startPos += 20;
+      index++;
+    }
+    r.textAlign(LEFT,TOP);
+    r.text('------------------------------------', leftAlign, startPos);
+    startPos += 20;
+    r.text('Total :', leftAlign, startPos);
+    r.textAlign(RIGHT,TOP);
+    r.text(`$${this.calculateTotal()}`, 280 - 20, startPos);
+    pop();
+
+    
+    
+    image(r, 20, 200);
+  }
+
+  printReceipt() {
+    chaching.play();
+    save(r, 'receipt.png');
+    loop();
+    this.items = [];
+    for (let button of this.removeButtons) {
+      button.remove();
+    }
+    this.removeButtons = [];
+    this.showReceipt = false;
   }
 }

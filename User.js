@@ -4,7 +4,7 @@ class User {
     this.restrictions = restrictions;
   }
 
-  
+  /*
   updateRestrictions(newRestrictions) {
     // Assumes the parameter is a list containing new restrictions, or removing an existing restriction.
 
@@ -46,11 +46,11 @@ class User {
     );
     this.restrictions = currentRestrictions;
   }
-
+*/ // This method is likely not needed and might be deleted
   
-  displayUsername() {
+  displayUsername(x,y) {
     textAlign(CENTER, CENTER);
     textSize(50);
-    text(this.username, 300, 60);
+    text(this.username, x, y);
   }
 }

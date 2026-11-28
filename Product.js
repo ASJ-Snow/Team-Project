@@ -50,4 +50,16 @@ class Product {
     this.quantity.position(x + 20, y + 195);
     this.addButton.position(x + 75, y + 195);
   }
+
+
+  show() {
+  this.quantity.show();
+  this.addButton.show();
+}
+
+  
+  hide() {
+    this.quantity.hide();
+    this.addButton.hide();
+  }
 }

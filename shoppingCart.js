@@ -40,7 +40,7 @@ class ShoppingCart {
         textAlign(LEFT,TOP);
         text(`${item[0]} x ${item[2]}`, leftAlign, startPos);
         textAlign(RIGHT,TOP);
-        text(`$${item[1]} | $${item[1] * item[2]}`, 280 - 20, startPos);
+        text(`$${item[1]} | $${round(item[1] * item[2],2)}`, 280 - 20, startPos);
         this.removeButtons[index].position(280, startPos-5);
         startPos += 20;
         index++;
@@ -50,7 +50,7 @@ class ShoppingCart {
       startPos += 20;
       text('Total :', leftAlign, startPos);
       textAlign(RIGHT,TOP);
-      text(`$${this.calculateTotal()}`, 280 - 20, startPos);
+      text(`$${round(this.calculateTotal(), 2)}`, 280 - 20, startPos);
     }
     pop();
   }

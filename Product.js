@@ -6,11 +6,15 @@ class Product {
     this.image = image;
 
     this.quantity = createSelect();
+    this.quantity.style('font-family', 'Times New Roman');
+    this.quantity.style('background-color', '#f3ffb8');
     for (let i = 1; i <= 5; i++) {
       this.quantity.option(i);
     }
 
     this.addButton = createButton("Add to Cart");
+    this.addButton.style('font-family', 'Times New Roman');
+    this.addButton.style('background-color', '#f3ffb8');
     this.addButton.mousePressed(() => this.addToCart());
   }
 
@@ -44,6 +48,7 @@ class Product {
 
     fill(0);
     textAlign(CENTER);
+    textFont("Times New Roman")
     text(this.name, x + 90, y + 165);
     text("$" + this.price.toFixed(2), x + 90, y + 180);
 
@@ -51,11 +56,11 @@ class Product {
     this.addButton.position(x + 75, y + 195);
   }
 
-
+  
   show() {
-  this.quantity.show();
-  this.addButton.show();
-}
+    this.quantity.show();
+    this.addButton.show();
+  }
 
   
   hide() {

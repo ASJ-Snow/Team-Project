@@ -107,11 +107,18 @@ class ShoppingCart {
       total += price * quantity;
     }
 
-    return total;
+    return round(total,2);
   }
 
   
   generateReceipt() {
+
+    for (let button of this.removeButtons) {
+      button.remove();
+    }
+    this.removeButtons = [];
+
+    
     this.checkoutButton.show()
     r.clear()
     r.background('white');
@@ -139,7 +146,7 @@ class ShoppingCart {
       r.textAlign(LEFT,TOP);
       r.text(`${item[0]} x ${item[2]}`, leftAlign, startPos);
       r.textAlign(RIGHT,TOP);
-      r.text(`$${item[1]} | $${item[1] * item[2]}`, 280 - 20, startPos);
+      r.text(`$${item[1]} | $${round(item[1] * item[2],2)}`, 280 - 20, startPos);
       startPos += 20;
       index++;
     }

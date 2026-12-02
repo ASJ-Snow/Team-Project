@@ -18,12 +18,13 @@ let chaching;
 const gui = new lil.GUI();
 
 const params = {
-  budget: 30,
+  budget: 15,
   vegan: false,
   vegetarian: false,
   glutenFree: false,
   lactoseIntolerant: false,
   peanutAllergy: false,
+  sortBy: "A-Z",
 };
 
 
@@ -37,7 +38,10 @@ async function setup() {
   await loadImages();
 
   let priceFolder = gui.addFolder("Budget Slider");
-  priceFolder.add(params, "budget", 1, 50, 0.1).name("Set Price Range");
+  priceFolder.add(params, "budget", 1, 20, 0.1).name("Set Price Range");
+
+  let sortFolder = gui.addFolder("Sort Products");
+  sortFolder.add(params, "sortBy", ["A-Z", "Price: Low to High", "Price: High to Low"]).name("Sort By");
 
   restFolder = gui.addFolder("Dietary Restrictions");
   restFolder.add(params, "vegan").name("Vegan");
@@ -185,6 +189,7 @@ function draw() {
     updateRestrictions();
 
     catalogue.filterProducts(userRestrictions, params.budget);
+    catalogue.sortProducts(params.sortBy);
     catalogue.displayProducts();
 
     shoppingCart.display();

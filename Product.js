@@ -22,8 +22,6 @@ class Product {
   addToCart() {
     let selectedQuantity = int(this.quantity.value());
     shoppingCart.addItem(this, selectedQuantity);
-
-    print(shoppingCart.items);
   }
 
   

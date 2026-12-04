@@ -194,6 +194,8 @@ function draw() {
 
     shoppingCart.display();
 
+
+    // This part of the code is necessary since if we were to call generateReceipt() from the shoppingCart button, you would need to double click it in order for it to show. Putting this code here in draw gets around that.
     if (shoppingCart.showReceipt) {
       shoppingCart.generateReceipt();
       noLoop();

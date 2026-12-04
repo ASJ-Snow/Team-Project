@@ -48,6 +48,7 @@ class ShoppingCart {
     textSize(14);
 
     // handles the formatting of displaying items in the cart
+    // textAlign(RIGHT, TOP) is used to format the pricing so that its on the right of the shopping cart.
     if (this.items.length === 0) {
       text('There are no items in your cart!', leftAlign, 70);
     } else {
@@ -62,6 +63,7 @@ class ShoppingCart {
         textAlign(RIGHT, TOP);
         text(`$${item[1].toFixed(2)} | $${(item[1] * item[2]).toFixed(2)}`, 280 - 20, startPos);
 
+        // The remove button has the same index as the item in the shopping cart.
         this.removeButtons[index].position(280, startPos - 5);
         startPos += 20;
         index++;
@@ -96,6 +98,7 @@ class ShoppingCart {
     this.removeButtons.push(createButton('X'));
 
     // the index of the X button is the same index as the product in this.items that the button is assigned to.
+    // the button created is programmed to remove the product created alongside with the button.
     this.removeButtons[this.removeButtons.length - 1].mousePressed(() => {
       this.removeItem(this.items[productIndex][0]);
     });
@@ -113,7 +116,6 @@ class ShoppingCart {
     }
 
     this.removeButtons = [];
-
     for (let item of this.items) {
       if (item[0] !== product) {
         updatedItems.push(item);
@@ -121,7 +123,7 @@ class ShoppingCart {
         newButtons.push(createButton('X'));
 
         let productIndex = updatedItems.length - 1;
-
+        
         newButtons[newButtons.length - 1].mousePressed(() => {
           this.removeItem(this.items[productIndex][0]);
         });
@@ -154,6 +156,8 @@ class ShoppingCart {
     this.genReceipt.hide();
     this.checkoutButton.show();
 
+    // r is a seperate canvas defined globally in setup, every command that follows with "r." is drawing to that specific canvas.
+    // This allows functionality to save a specific part of the screen to the computer, eg. the receipt.
     r.clear();
     r.background("white");
 
@@ -205,8 +209,9 @@ class ShoppingCart {
 
   printReceipt() {
     chaching.play();
-    save(r, 'receipt.png');
+    save(r, 'receipt.png'); // save the receipt canvas to the computer
 
+    // Wipe the shopping cart
     this.items = [];
 
     for (let button of this.removeButtons) {

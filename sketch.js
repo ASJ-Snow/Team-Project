@@ -1,13 +1,13 @@
 "use strict";
 
-let product = [];
-let userRestrictions = [];
+let product = []; //stores all products
+let userRestrictions = []; //stores the user's selected dietary restrictions
 let catalogue;
 let shoppingCart;
 let user;
 
 let restFolder;
-let loggedIn = false;
+let loggedIn = false; //tracks if the user has logged in or not
 let nameInput;
 let loginButton;
 let checkBoxes = [];
@@ -55,10 +55,12 @@ async function setup() {
   catalogue = new Catalogue(product);
   shoppingCart = new ShoppingCart();
 
+  //initially hides all the product quantity dropdowns and buttons
   for (let p of product) {
     p.hide();
   }
 
+  //LOGIN SCREEN
   nameInput = createInput("");
   nameInput.position(400, 220);
 
@@ -128,6 +130,7 @@ function loginUser() {
   nameInput.hide();
   loginButton.hide();
 
+  //switch to main application once logged in
   gui.show();
   loggedIn = true;
 }
@@ -194,8 +197,6 @@ function draw() {
 
     shoppingCart.display();
 
-
-    // This part of the code is necessary since if we were to call generateReceipt() from the shoppingCart button, you would need to double click it in order for it to show. Putting this code here in draw gets around that.
     if (shoppingCart.showReceipt) {
       shoppingCart.generateReceipt();
       noLoop();
